@@ -1,3 +1,5 @@
+// Bu bileşen, silme işlemini üstten prop olarak almaya devam ediyor.
+// Redux entegrasyonu ContactList içinde sağlanıyor.
 import styles from './Contact.module.css';
 
 function Contact({ contact, onDelete }) {

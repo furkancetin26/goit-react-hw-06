@@ -2,6 +2,8 @@ import { Formik, Form, Field, ErrorMessage } from 'formik';
 import { nanoid } from 'nanoid';
 import * as Yup from 'yup';
 import styles from './ContactForm.module.css';
+import { useDispatch, useSelector } from 'react-redux';
+import { addContact, selectContacts } from '../../redux/contactsSlice';
 
 const ContactSchema = Yup.object().shape({
   name: Yup.string().required('Name is required'),
@@ -10,14 +12,21 @@ const ContactSchema = Yup.object().shape({
     .required('Number is required'),
 });
 
-function ContactForm({ onAdd }) {
+function ContactForm() {
+  const dispatch = useDispatch();
+  const contacts = useSelector(selectContacts);
+
   return (
     <Formik
       initialValues={{ name: '', number: '' }}
       validationSchema={ContactSchema}
       onSubmit={(values, { resetForm }) => {
+        if (contacts.some(c => c.name.toLowerCase() === values.name.toLowerCase())) {
+          alert(`${values.name} zaten rehberde var!`);
+          return;
+        }
         const newContact = { id: nanoid(), ...values };
-        onAdd(newContact);
+        dispatch(addContact(newContact));
         resetForm();
       }}
     >
